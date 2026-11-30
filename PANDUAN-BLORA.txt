@@ -1,0 +1,39 @@
+WEBGIS RDTR KABUPATEN BLORA — DUA WP (KRADENAN DAN NGAWEN)
+Link peserta: https://nateq22.github.io/rdtr-kradenan-itbx/blora.html
+Link host: https://nateq22.github.io/rdtr-kradenan-itbx/blora.html?host=1
+Sistem host dan peserta tetap menggunakan spreadsheet yang sama dan kunci yang telah dibuat.
+
+1. Cadangkan spreadsheet master Kradenan sebelum mengubah konektor.
+2. Buka spreadsheet master yang sudah terhubung (MASTER_ID tidak berubah).
+   File > Impor > Upload file 001. TABEL ITBX WP NGAWEN(1).xlsx.
+   Pilih "Sisipkan sheet baru" (JANGAN mengganti spreadsheet atau sheet Kradenan).
+   Pastikan nama tab matriks persis "ITBX WP Ngawen".
+   Baris 5 G:AD memuat 24 kode subzona, baris 6–1564 memuat 1.559 KBLI.
+   Jangan menyortir, menggeser header, atau mengubah sumber.
+3. Buka Apps Script MASTER ITBX WP KRADENAN. Salin seluruh Code-Blora.gs,
+   ganti Kode.gs lama, simpan. Properti MASTER_ID, ACCESS_KEY, PARTICIPANT_KEY tetap.
+   Jangan bagikan ACCESS_KEY; ganti kunci lama yang pernah terlihat.
+4. Terapkan > Kelola deployment > deployment aktif > pensil > versi baru > Terapkan.
+   URL /exec yang lama dipertahankan. Tidak perlu membuat deployment baru.
+5. Buka link host baru, masuk sekali, pilih wilayah. Klik Buka sesi pengisian
+   jika belum dibuka. Sesi pengisian berlaku untuk kedua WP.
+6. Peserta masuk sekali, pilih Kradenan atau Ngawen; menu Pilih / ganti WP
+   dapat digunakan untuk beralih tanpa login ulang. Jangan membagikan link lama.
+7. Host melihat daftar usulan sesuai WP aktif serta jumlah usulan menunggu dari WP
+   lainnya. Pilih WP yang tepat untuk menyetujui/menolak. Riwayat Kradenan
+   "Usulan KP II" tetap, Ngawen "Usulan KP II Ngawen", Peserta KP II tetap bersama.
+   Setiap usulan membandingkan nilai semula dengan master WP-nya sebelum diterapkan.
+8. Uji dua browser: host + peserta. Ajukan pada kedua WP, tolak terlebih dahulu
+   untuk menguji tanpa mengubah master. Persetujuan diuji pada salinan atau
+   usulan sungguhan yang sudah diperiksa.
+9. Ketidakcocokan data Ngawen: RTH-5 (3 poligon) dan RTH-8 (1 poligon) ada di
+   SHP namun tidak ada dalam tabel. Ditampilkan sebagai peta saja, tanpa kode
+   ITBX yang dibuat-buat; tidak bisa diedit sampai tabel resmi dilengkapi.
+   Batas desa tidak disediakan dalam ZIP, sehingga filter desa Ngawen dinonaktifkan.
+   Pola warna subzona bersama mengikuti Kradenan; zona baru menggunakan warna
+   pembeda sementara. Peta disederhanakan ringan untuk tampilan WebGIS, luas
+   memakai atribut LUASHA asli. Peta bukan acuan pengukuran legal.
+10. Identitas peserta bersifat deklaratif, status aktif berdasarkan heartbeat.
+    Monitoring 20 detik. Peserta tidak dapat mengubah master langsung.
+    Kode baru kompatibel dengan dashboard lama untuk WP Kradenan, tetapi
+    gunakan link baru agar bisa memilih kedua WP.
