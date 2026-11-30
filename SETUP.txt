@@ -1,0 +1,29 @@
+DASHBOARD WEBGIS ITBX – RDTR WP KRADENAN
+Version: B11 + RTH-8, 30 November 2026.
+
+1. DATA
+- 25 subzona, 1.557 kegiatan, 38.925 sel.
+- Poligon asli 23 November 2026 diproyeksikan ke WGS84; data vektor tanpa peta dasar eksternal.
+- ID kegiatan: kolom A (No.) + kode subzona, bukan hanya KBLI (KBLI 58200 muncul dua kali).
+- Nilai draf sumber tidak diubah. Perubahan peserta dicatat sebagai usulan.
+
+2. GITHUB PAGES
+- Gunakan direktori dist/ sebagai root repositori GitHub (atau salin seluruh isinya ke docs/).
+- Pastikan index.html, style.css, app.js, itbx.json, map.json, Code.gs, SETUP.txt tersedia.
+- Repositori publik Nateq22/rdtr-kradenan-itbx ditujukan untuk GitHub Pages sesuai pilihan pemilik. Pastikan izin distribusi data dan pengelolaan sesuai prosedur instansi.
+- Jangan menyimpan spreadsheet master ID, akses token atau kredensial di repositori.
+- Jika master belum dikoneksikan, dashboard dapat diakses, tetapi revisi hanya ada di localStorage perangkat.
+- Repositori GitHub menggunakan root branch main; pengaturan Pages dilakukan melalui Settings > Pages.
+
+3. GOOGLE SHEETS
+- Impor Excel revisi B11 + RTH-8. Pastikan nama tab "ITBX WP Kradenan" tidak berubah.
+- Baris 4 kolom G:AE = kode subzona. Baris 5–1561 = kegiatan. Pertahankan ID unik kolom A, kode KBLI kolom E, dan urutan.
+- Buka Extensions > Apps Script; salin Code.gs.
+- Project Settings > Script Properties: MASTER_ID (ID spreadsheet), ACCESS_KEY (kunci rahasia kuat, minimal 16 karakter).
+- Deploy sebagai Web app, execute as owner, pilih kebijakan akses yang diizinkan oleh instansi. Uji dari browser peserta. Bila lingkungan memblokir cross-origin, gunakan proxy server terautentikasi; jangan mengubah sharing master menjadi publik sebagai jalan pintas.
+- Masukkan URL endpoint /exec dan kunci akses di menu Sinkronisasi Master. Kunci disimpan hanya di memori sesi halaman.
+- Klik Hubungkan & muat master; validasi struktur berlangsung otomatis. Klik Kirim revisi tertunda untuk mengirim perubahan.
+- Revisi yang berbenturan dengan master ditandai konflik; tidak menimpa nilai master, buat usulan baru berdasarkan nilai terkini.
+- Riwayat Dashboard dibuat otomatis dan mencatat ID revisi, waktu, nilai awal/baru, identitas dan alasan.
+- Untuk sinkronisasi lebih dari 500 revisi, bagi batch. Pastikan hanya admin berwenang yang mengelola kunci.
+- Endpoint ini disediakan sebagai kode siap konfigurasi, belum diuji terhadap Google account/spreadsheet pengguna. Form identitas bukan autentikasi identitas. Gunakan mekanisme SSO & peran untuk penggunaan resmi.
