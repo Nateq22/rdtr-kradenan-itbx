@@ -1,0 +1,35 @@
+WEBGIS RDTR WP KRADENAN – KONSULTASI PUBLIK II (V5)
+PENTING: cadangkan spreadsheet master sebelum penggantian Apps Script.
+Kode v5 tidak menerima aksi write dari versi lama. Matriks dan peta asli tetap dipakai.
+1. Buka Apps Script MASTER ITBX WP KRADENAN yang sudah berhasil terhubung.
+2. Salin seluruh Code-KP2.gs dan GANTI seluruh isi Kode.gs lama. Simpan.
+3. Project Settings > Script Properties:
+   MASTER_ID: biarkan spreadsheet ID yang sekarang.
+   ACCESS_KEY: ganti dengan kunci acak minimal 16 karakter, khusus host.
+   PARTICIPANT_KEY: tambahkan kode acak minimal 8 karakter, BERBEDA dari ACCESS_KEY.
+   Jangan simpan kunci di GitHub; jangan berikan ACCESS_KEY ke peserta.
+4. Terapkan > Kelola deployment > pilih deployment aktif > Edit (pensil) >
+   Versi baru > Terapkan. Pertahankan URL /exec lama, jalankan sebagai pemilik,
+   akses Siapa saja hanya jika diizinkan kebijakan instansi.
+5. Buka https://nateq22.github.io/rdtr-kradenan-itbx/kp2.html?host=1
+   Isi identitas, pilih Host / Administrator, masukkan ACCESS_KEY baru.
+   Klik Buka sesi pengisian. Salin link peserta/QR dan bagikan bersama PARTICIPANT_KEY.
+6. Peserta: https://nateq22.github.io/rdtr-kradenan-itbx/kp2.html
+   Isi identitas, persetujuan dan kode peserta, pilih sel ITBX, isi alasan, kirim.
+   Hanya usulan dicatat; master belum berubah. Riwayat peserta hanya miliknya.
+7. Host: pantau peserta/usulan setiap sekitar 20 detik, gunakan Setujui/Tolak.
+   Persetujuan menulis master jika nilai semula masih sama. Jika berbeda,
+   status konflik; minta usulan baru. Perbaikan/undo dilakukan dengan mengajukan
+   usulan baru berdasarkan nilai aktual, bukan menghapus log.
+8. Tab otomatis: Peserta KP II (identitas dan hash sesi), Usulan KP II (audit).
+   Jangan bagikan master secara publik. Riwayat Dashboard lama tetap dipertahankan.
+9. Uji dengan browser host dan jendela InPrivate peserta sebelum acara.
+   Kirim usulan uji yang benar-benar diinginkan atau gunakan salinan master;
+   uji penolakan tanpa mengubah master. Kemudian uji persetujuan perubahan
+   yang telah diverifikasi, catat nilai lama dan baru. Tutup sesi setelah acara.
+10. Batas: Identitas peserta bersifat deklaratif, bukan akun Google terverifikasi.
+    Satu sesi perangkat dihitung sebagai satu peserta, sesi kedaluwarsa 12 jam.
+    Monitoring berkala (bukan streaming langsung). Akses master Google Sheets
+    terbatas kepada pengelola. CSV kompatibel Excel, bukan XLSX asli.
+    Untuk penggunaan resmi perlu verifikasi identitas dan kebijakan keamanan instansi.
+    Konektor perlu deployment manual pada akun Google pengguna.
