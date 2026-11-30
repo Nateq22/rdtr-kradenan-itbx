@@ -29,7 +29,9 @@ Sistem host dan peserta tetap menggunakan spreadsheet yang sama dan kunci yang t
 9. Ketidakcocokan data Ngawen: RTH-5 (3 poligon) dan RTH-8 (1 poligon) ada di
    SHP namun tidak ada dalam tabel. Ditampilkan sebagai peta saja, tanpa kode
    ITBX yang dibuat-buat; tidak bisa diedit sampai tabel resmi dilengkapi.
-   Batas desa tidak disediakan dalam ZIP, sehingga filter desa Ngawen dinonaktifkan.
+   Batas 17 desa/kelurahan Ngawen telah dilengkapi dari Ngawen.zip; filter dan
+   label aktif. Pengelompokan poligon menggunakan titik di dalam poligon
+   (cadangan luas irisan terbesar), bukan pemotongan geometri.
    Pola warna subzona bersama mengikuti Kradenan; zona baru menggunakan warna
    pembeda sementara. Peta disederhanakan ringan untuk tampilan WebGIS, luas
    memakai atribut LUASHA asli. Peta bukan acuan pengukuran legal.
