@@ -50,3 +50,53 @@
 @media(max-width:1250px){.project-masthead{grid-template-columns:1fr;gap:10px}.project-masthead .project-title{border-left:0;padding-left:4px;border-top:1px solid var(--line);padding-top:10px}.project-masthead .institution-pair{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 @media(max-width:950px){.gate-hero .institution-pair{grid-template-columns:1fr}.gate-hero .institution{padding:8px 10px}.gate-hero .institution img{width:40px;height:44px}.gate-hero .institution span{font-size:10px}.gate-hero .project-title{margin-top:16px}}
 @media(max-width:720px){.gate-hero{padding:22px}.gate-hero .institution-pair{grid-template-columns:1fr}.gate-hero .gate-map{height:190px}.gate-hero .project-title>strong{font-size:24px}.project-masthead{padding:10px 12px;margin-bottom:16px}.project-masthead .institution-pair{grid-template-columns:1fr}.project-masthead .institution strong{font-size:11px}.project-masthead .institution span{font-size:10px}.dashboard-footer{display:block}.dashboard-footer .builder-contact{margin-top:12px}.gate-hero .gate-stats strong{font-size:20px}.gate-hero .gate-stats small{font-size:11px}}
+
+/* WebGIS workspace / layer controls */
+.wp-logo{width:46px;height:48px;object-fit:contain;padding:5px;background:white;border-radius:9px;flex:none}
+.map-card .panel-head{flex-wrap:wrap}.map-head-actions{display:flex;gap:6px;flex-wrap:wrap}.map-head-actions button{padding:7px 9px;font-size:11px}.map-head-actions button.active-control{background:#e7f4ed;color:#16644b}
+.workspace{grid-template-columns:minmax(0,1.5fr) minmax(335px,1fr)}
+.map-frame{height:clamp(460px,60vh,680px);background:#d8e3e8}
+#baseTiles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#baseTiles img{position:absolute;max-width:none;display:block;pointer-events:none;user-select:none}
+.map-frame canvas{position:relative;z-index:1;background:transparent}
+.north,.map-tools,#mapHint,#mapCoords,#scaleBar,.map-attribution,.structure-info{z-index:2}
+.map-attribution{position:absolute;right:5px;bottom:2px;background:rgba(255,255,255,.9);color:#42525b;font-size:9px;padding:2px 4px;max-width:85%;border-radius:3px}
+.map-attribution a{color:#285e76;text-decoration:none}
+#mapCoords{bottom:22px}#scaleBar{bottom:22px}
+.structure-info{position:absolute;top:47px;left:12px;max-width:85%;min-width:150px;background:white;border:1px solid #c8d9de;border-radius:8px;padding:10px 34px 10px 12px;box-shadow:0 3px 12px #122b4233;pointer-events:auto}
+.structure-info small{display:block;color:var(--muted);font-size:12px}.structure-info button{position:absolute;right:5px;top:5px;padding:3px 8px}
+.map-bottom{flex-wrap:wrap}.map-bottom>div{min-width:120px}
+.layer-controls{padding:13px 15px;border-bottom:1px solid var(--line);background:#f9fbfc}
+.layer-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px;color:#243c4d}.layer-title small{color:var(--muted);font-size:11px}
+.layer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.layer-section{padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}.layer-section select{font-size:12px}
+.slider-label{display:flex;justify-content:space-between;font-size:12px;margin:12px 0 2px;gap:4px}.slider-label output{color:#147858;font-weight:800}
+input[type=range]{accent-color:#147858;border:0;box-shadow:none;padding:3px 0;cursor:pointer}
+.map-check,.struct-check{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;margin:7px 0;line-height:1.4}
+.map-check input,.struct-check input,.code-card input,.single-choice input{width:16px;height:16px;flex:none;accent-color:#137858;margin:0}
+.line-sample{display:inline-block;width:22px;flex:none;border-top:2px dashed #ef5858}.line-sample.swp{border-color:#242b35}.line-sample.block{border-color:#d54e91}.line-sample.village{border-color:#333842;border-top-style:dotted}
+.structure-details{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 12px}.structure-details summary,.structure-group summary{cursor:pointer;font-weight:700;font-size:13px;color:#253b4a;list-style-position:inside}.structure-details summary span,.structure-group summary span{float:right;font-size:11px;font-weight:500;color:#617885}
+.struct-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.struct-top button{font-size:11px;padding:5px 8px}
+#structureLayers{max-height:340px;overflow:auto;margin-top:8px}.structure-group{border-top:1px solid var(--line);padding:8px 0}.structure-group summary{font-size:12px}.struct-check{margin-left:9px}.struct-check small{color:#7b8992;font-size:11px}
+.struct-symbol{color:var(--symbol);font-size:17px;font-weight:900;width:21px;min-width:21px;text-align:center;line-height:1}.struct-symbol.point{background:#fff;border:1px solid #dce3e9;min-height:20px;border-radius:3px;font-size:12px;display:grid;place-items:center}
+.condition-counts{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 12px}.condition-counts span{font-size:10px;color:#365163;border:1px solid #dce5e9;border-radius:20px;padding:3px 7px;background:#f6f9fa;font-weight:700}
+.workspace:fullscreen,.workspace.map-expanded{background:#eaf0f3;padding:14px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(335px,1fr);overflow:auto;align-items:start}
+.workspace:fullscreen .map-frame,.workspace.map-expanded .map-frame{height:calc(100vh - 134px)}
+/* ITBX editor: show actual code descriptions directly */
+#editDialog{max-width:min(1100px,calc(100vw - 28px));width:100%;max-height:calc(100vh - 24px);overflow:auto}
+.edit-single{border:1px solid #dde6e9;border-radius:10px;background:#f7fafb;padding:10px 12px;margin:13px 0}
+.edit-single legend{font-size:13px;font-weight:800;color:#425e70;padding:2px 6px}
+.single-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.single-choice{display:flex;align-items:center;gap:9px;margin:0;border:1px solid #dce5e9;border-radius:7px;background:white;padding:10px;cursor:pointer}
+.single-choice:has(input:checked){border-color:#16815d;background:#eef8f1;box-shadow:0 0 0 1px #16815d20}.single-choice b{display:block;font-size:13px}.single-choice small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+#codeChoices.code-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0;align-items:start}
+.code-group{background:#f4f7f9;border:1px solid #dce5e9;border-radius:10px;padding:10px;min-width:0}
+.code-group h3{font-size:13px;margin:1px 0 10px;color:#234256}.code-group h3 small{font-size:10px;font-weight:500;color:var(--muted)}
+.code-options{display:flex;flex-direction:column;gap:8px;max-height:315px;overflow:auto;padding-right:4px}
+#codeChoices .code-card{display:flex;align-items:flex-start;gap:9px;border:1px solid #dce5e9;border-radius:7px;background:white;padding:10px;margin:0;line-height:1.4;cursor:pointer}
+#codeChoices .code-card:has(input:checked){border-color:#137858;background:#eaf6ee}
+#codeChoices .code-card input{margin-top:3px}#codeChoices .code-card b{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.4;color:#263e4b}#codeChoices .code-card small{display:block;font-size:12px;font-weight:400;color:#48616e;margin-top:5px}
+#codeChoices.inactive-codes .code-group{background:#f7f9fa}#codeChoices.inactive-codes .code-card{background:white}
+.edit-preview{margin:12px 0;border-radius:7px;padding:10px 12px;background:#eaf4f0;color:#1d574d;font-weight:600;font-size:13px;line-height:1.5}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;padding:15px;gap:12px;border-bottom:1px solid var(--line)}.guide-grid article{background:#f5f8fa;border:1px solid var(--line);padding:15px;border-radius:9px}.guide-grid h3{margin:0 0 7px;font-size:15px}.guide-grid p{margin:5px 0;font-size:13px;line-height:1.65}
+@media(max-width:1100px){.workspace{grid-template-columns:1fr}.map-frame{height:490px}}
+@media(max-width:720px){.map-frame{height:410px}.layer-grid,.guide-grid,#codeChoices.code-choices{grid-template-columns:1fr}.single-choices{grid-template-columns:1fr}.single-choice{padding:7px}.code-options{max-height:260px}.map-head-actions{width:100%}.workspace:fullscreen,.workspace.map-expanded{grid-template-columns:1fr}.builder-contact a{flex-wrap:wrap;font-size:13px}}
