@@ -2,7 +2,7 @@
 // Script properties: MASTER_ID (ID spreadsheet), ACCESS_KEY (kunci akses kuat).
 const TAB = 'ITBX WP Kradenan';
 const LOG = 'Riwayat Dashboard';
-const N = 1557;
+const N = 1559;
 const ZONES = ['BA','PS','RTH-3','RTH-4','RTH-5','RTH-7','RTH-8','BJ','HP','P-1','P-2','P-3','P-4','KPI','W','R-2','R-3','R-4','K-2','K-3','SPU-2','SPU-3','SPU-4','KT','HK'];
 const HEAD = ['UID','Waktu','No','KBLI','Kegiatan','Subzona','Semula','Usulan','Alasan','Nama','Jabatan','Instansi','Status'];
 function out_(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
@@ -23,7 +23,7 @@ function doPost(e) {
   let zones=sh.getRange(4,7,1,25).getDisplayValues()[0];
   if(JSON.stringify(zones)!==JSON.stringify(ZONES))throw new Error('Kode atau urutan subzona master tidak cocok.');
   let values=sh.getRange(5,1,N,31).getDisplayValues();
-  let rows=values.map(r=>({id:String(r[0]),kbli:String(r[4]),values:r.slice(6,31)}));
+  let rows=values.map(r=>({id:String(r[0]),kbli:String(r[4]),values:r.slice(6,31).map(v=>String(v).replace(/\s+/g,''))}));
   if(new Set(rows.map(r=>r.id)).size!==N||rows.some(r=>!r.id||!r.kbli))throw Error('ID baris master harus unik dan lengkap.');
   let log=ss.getSheetByName(LOG);
   if(!log){log=ss.insertSheet(LOG); log.appendRow(HEAD);log.setFrozenRows(1);}
@@ -32,7 +32,7 @@ function doPost(e) {
   if(!Array.isArray(body.changes)||body.changes.length>500) return out_({ok:false,error:'Maksimal 500 usulan per pengiriman.'});
   const seen=new Set(raw.map(r=>r[0])), lookup=new Map(rows.map((r,i)=>[r.id,i])), results=[];
   for(let h of body.changes){
-   const uid=String(h.uid||'').slice(0,100), ri=lookup.get(String(h.id)), zi=zones.indexOf(String(h.zone)), after=String(h.after||''), before=String(h.before||'');
+   const uid=String(h.uid||'').slice(0,100), ri=lookup.get(String(h.id)), zi=zones.indexOf(String(h.zone)), after=String(h.after||''), before=String(h.before||'').replace(/\s+/g,'');
    if(!uid||ri===undefined||zi<0||rows[ri].kbli!==String(h.kbli)||!checkValue_(after)||!String(h.reason||'').trim()||!String(h.name||'').trim()||!String(h.role||'').trim()||!String(h.org||'').trim()){results.push({uid,status:'invalid'});continue}
    if(seen.has(uid)){results.push({uid,status:'duplicate'});continue}
    if(rows[ri].values[zi]!==before){results.push({uid,status:'conflict',current:rows[ri].values[zi]});continue}

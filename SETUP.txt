@@ -1,23 +1,24 @@
 DASHBOARD WEBGIS ITBX – RDTR WP KRADENAN
-Version: B11 + RTH-8, 30 November 2026.
+Version: Revisi ITBX 30 November 2026.
 
 1. DATA
-- 25 subzona, 1.557 kegiatan, 38.925 sel.
-- Poligon asli 23 November 2026 diproyeksikan ke WGS84; data vektor tanpa peta dasar eksternal.
-- ID kegiatan: kolom A (No.) + kode subzona, bukan hanya KBLI (KBLI 58200 muncul dua kali).
+- 25 subzona, 1.559 kegiatan, 38.975 sel.
+- Poligon asli 23 November 2026 diproyeksikan ke WGS84; data vektor dengan pilihan basemap eksternal.
+- ID kegiatan: kolom A (No.) + kode subzona; KBLI unik pada revisi 30 November 2026.
 - Nilai draf sumber tidak diubah. Perubahan peserta dicatat sebagai usulan.
 
 2. GITHUB PAGES
 - Gunakan direktori dist/ sebagai root repositori GitHub (atau salin seluruh isinya ke docs/).
-- Pastikan index.html, style.css, app.js, itbx.json, map.json, Code.gs, SETUP.txt tersedia.
+- Pastikan index.html, style.css, app.js, itbx.json, map.json, layers.json, Code.gs, SETUP.txt tersedia.
 - Repositori publik Nateq22/rdtr-kradenan-itbx ditujukan untuk GitHub Pages sesuai pilihan pemilik. Pastikan izin distribusi data dan pengelolaan sesuai prosedur instansi.
+- Jika menggunakan master versi lama, ganti matriks dengan revisi baru dan deploy ulang konektor. Arsip lokal versi lama tidak otomatis diterapkan pada matriks baru.
 - Jangan menyimpan spreadsheet master ID, akses token atau kredensial di repositori.
 - Jika master belum dikoneksikan, dashboard dapat diakses, tetapi revisi hanya ada di localStorage perangkat.
 - Repositori GitHub menggunakan root branch main; pengaturan Pages dilakukan melalui Settings > Pages.
 
 3. GOOGLE SHEETS
-- Impor Excel revisi B11 + RTH-8. Pastikan nama tab "ITBX WP Kradenan" tidak berubah.
-- Baris 4 kolom G:AE = kode subzona. Baris 5–1561 = kegiatan. Pertahankan ID unik kolom A, kode KBLI kolom E, dan urutan.
+- Impor Excel REVISI ITBX KRADENAN 30 NOV 26.xlsx. Pastikan nama tab "ITBX WP Kradenan" tidak berubah.
+- Baris 4 kolom G:AE = kode subzona. Baris 5–1563 = kegiatan. Pertahankan ID unik kolom A, kode KBLI kolom E, dan urutan.
 - Buka Extensions > Apps Script; salin Code.gs.
 - Project Settings > Script Properties: MASTER_ID (ID spreadsheet), ACCESS_KEY (kunci rahasia kuat, minimal 16 karakter).
 - Deploy sebagai Web app, execute as owner, pilih kebijakan akses yang diizinkan oleh instansi. Uji dari browser peserta. Bila lingkungan memblokir cross-origin, gunakan proxy server terautentikasi; jangan mengubah sharing master menjadi publik sebagai jalan pintas.
