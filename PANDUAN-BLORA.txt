@@ -3,18 +3,24 @@ Link peserta: https://nateq22.github.io/rdtr-kradenan-itbx/blora.html
 Link host: https://nateq22.github.io/rdtr-kradenan-itbx/blora.html?host=1
 Sistem host dan peserta tetap menggunakan spreadsheet yang sama dan kunci yang telah dibuat.
 
-1. Cadangkan spreadsheet master Kradenan sebelum mengubah konektor.
+1. Cadangkan seluruh spreadsheet master sebelum mengubah konektor. Tutup sesi pengisian dari dashboard host sebelum migrasi.
 2. Buka spreadsheet master yang sudah terhubung (MASTER_ID tidak berubah).
-   File > Impor > Upload file 001. TABEL ITBX WP NGAWEN(1).xlsx.
+   File > Impor > Upload file 001. TABEL ITBX WP NGAWEN.xlsx (revisi RTH).
    Pilih "Sisipkan sheet baru" (JANGAN mengganti spreadsheet atau sheet Kradenan).
-   Pastikan nama tab matriks persis "ITBX WP Ngawen".
-   Baris 5 G:AD memuat 24 kode subzona, baris 6–1564 memuat 1.559 KBLI.
+   Jika master Ngawen lama sudah ada (24 subzona), beri nama tab baru "ITBX WP Ngawen Baru".
+   Jika belum ada, gunakan "ITBX WP Ngawen".
+   Baris 5 G:AF memuat 26 kode subzona, baris 6–1564 memuat 1.559 KBLI.
    Jangan menyortir, menggeser header, atau mengubah sumber.
 3. Buka Apps Script MASTER ITBX WP KRADENAN. Salin seluruh Code-Blora.gs,
    ganti Kode.gs lama, simpan. Properti MASTER_ID, ACCESS_KEY, PARTICIPANT_KEY tetap.
    Jangan bagikan ACCESS_KEY; ganti kunci lama yang pernah terlihat.
 4. Terapkan > Kelola deployment > deployment aktif > pensil > versi baru > Terapkan.
    URL /exec yang lama dipertahankan. Tidak perlu membuat deployment baru.
+   Jika tab lama 24 subzona masih ada, jalankan fungsi migrasiMasterNgawen sekali
+   dari editor Apps Script (sesi harus ditutup). Fungsi memvalidasi kedua tab,
+   menyalin 24 kolom lama termasuk keputusan host, mempertahankan 2 kolom RTH
+   dari Excel baru, mengarsipkan tab lama dan mengaktifkan tab baru. Riwayat utuh.
+   Muat ulang halaman host dan peserta setelah migrasi.
 5. Buka link host baru, masuk sekali, pilih wilayah. Klik Buka sesi pengisian
    jika belum dibuka. Sesi pengisian berlaku untuk kedua WP.
 6. Peserta masuk sekali, pilih Kradenan atau Ngawen; menu Pilih / ganti WP
@@ -26,9 +32,9 @@ Sistem host dan peserta tetap menggunakan spreadsheet yang sama dan kunci yang t
 8. Uji dua browser: host + peserta. Ajukan pada kedua WP, tolak terlebih dahulu
    untuk menguji tanpa mengubah master. Persetujuan diuji pada salinan atau
    usulan sungguhan yang sudah diperiksa.
-9. Ketidakcocokan data Ngawen: RTH-5 (3 poligon) dan RTH-8 (1 poligon) ada di
-   SHP namun tidak ada dalam tabel. Ditampilkan sebagai peta saja, tanpa kode
-   ITBX yang dibuat-buat; tidak bisa diedit sampai tabel resmi dilengkapi.
+9. RTH-5 (3 poligon) dan RTH-8 (1 poligon) telah memiliki kolom pada Excel revisi.
+   Dashboard lama 24 subzona masih dapat digunakan sampai migrasi selesai;
+   kedua RTH baru dapat diedit setelah master berisi 26 kolom.
    Batas 17 desa/kelurahan Ngawen telah dilengkapi dari Ngawen.zip; filter dan
    label aktif. Pengelompokan poligon menggunakan titik di dalam poligon
    (cadangan luas irisan terbesar), bukan pemotongan geometri.

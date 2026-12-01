@@ -2,7 +2,8 @@
 // Script Properties: MASTER_ID, ACCESS_KEY (host), PARTICIPANT_KEY (peserta).
 const TAB='ITBX WP Kradenan', QUEUE='Usulan KP II', PEOPLE='Peserta KP II', N=1559;
 const ZONES=['BA','PS','RTH-3','RTH-4','RTH-5','RTH-7','RTH-8','BJ','HP','P-1','P-2','P-3','P-4','KPI','W','R-2','R-3','R-4','K-2','K-3','SPU-2','SPU-3','SPU-4','KT','HK'];
-const NGAWEN_ZONES=['BA','PS','RTH-3','RTH-4','RTH-7','BJ','KR','P-1','P-2','P-3','P-4','R-2','R-3','R-4','SPU-2','SPU-3','SPU-4','K-1','K-2','K-3','KT','PP','TR','HK'];
+const NGAWEN_LEGACY_ZONES=['BA','PS','RTH-3','RTH-4','RTH-7','BJ','KR','P-1','P-2','P-3','P-4','R-2','R-3','R-4','SPU-2','SPU-3','SPU-4','K-1','K-2','K-3','KT','PP','TR','HK'];
+const NGAWEN_ZONES=['BA','PS','RTH-3','RTH-4','RTH-5','RTH-7','RTH-8','BJ','KR','P-1','P-2','P-3','P-4','R-2','R-3','R-4','SPU-2','SPU-3','SPU-4','K-1','K-2','K-3','KT','PP','TR','HK'];
 const CONFIG={kradenan:{tab:TAB,queue:QUEUE,zones:ZONES,header:4,start:5,version:'KP2_VERSION'},ngawen:{tab:'ITBX WP Ngawen',queue:'Usulan KP II Ngawen',zones:NGAWEN_ZONES,header:5,start:6,version:'KP2_VERSION_NGAWEN'}};
 const QHEAD=['UID','Waktu','ID Peserta','No','KBLI','Kegiatan','Subzona','Semula','Usulan','Alasan','Nama','Jabatan','Instansi','Status','Waktu keputusan','Host','Catatan'];
 const PHEAD=['ID Peserta','Hash sesi','Nama','Jabatan','Instansi','Masuk','Aktivitas terakhir'];
@@ -26,14 +27,15 @@ function doPost(e){
   const host=eq_(String(b.key||''),hk),register=b.action==='register'&&eq_(String(b.key||''),pk),token=String(b.token||'');
   if(!host&&!register&&!/^[a-f0-9-]{72}$/i.test(token))return out_({ok:false,error:'Akses ditolak.'});
   lock=LockService.getScriptLock();lock.waitLock(15000);
-  const wp=b.wp||'kradenan';if(!Object.prototype.hasOwnProperty.call(CONFIG,wp))return out_({ok:false,error:'WP tidak valid.'});const cfg=CONFIG[wp],ss=SpreadsheetApp.openById(id),sh=ss.getSheetByName(cfg.tab);
+  const wp=b.wp||'kradenan';if(!Object.prototype.hasOwnProperty.call(CONFIG,wp))return out_({ok:false,error:'WP tidak valid.'});let cfg=CONFIG[wp];const ss=SpreadsheetApp.openById(id),sh=ss.getSheetByName(cfg.tab);
   // No user data or spreadsheet details returned before authorization.
   let people=ss.getSheetByName(PEOPLE),pr=people?rows_(people,PHEAD.length):[],pi=-1;
   if(!host&&!register){const digest=hash_(token);pi=pr.findIndex(r=>eq_(r[1],digest));if(pi<0||Date.now()-Date.parse(pr[pi][5])>12*3600000)return out_({ok:false,error:'Sesi peserta tidak valid/kedaluwarsa. Masuk kembali.'});}
   authorized=true;
+  if(wp==='ngawen'&&sh&&JSON.stringify(sh.getRange(5,7,1,24).getDisplayValues()[0])===JSON.stringify(NGAWEN_LEGACY_ZONES))cfg={...cfg,zones:NGAWEN_LEGACY_ZONES};
   people=tab_(ss,PEOPLE,PHEAD);const q=tab_(ss,cfg.queue,QHEAD);
   let open=p.getProperty('KP2_OPEN')==='yes', now=new Date().toISOString();
-  let version=p.getProperty(cfg.version)||'0';
+  let version=(p.getProperty(cfg.version)||'0')+(wp==='ngawen'?':'+cfg.zones.length:'');
   if(register&&!host){
    if(!open)return out_({ok:false,error:'Sesi pengisian belum dibuka oleh host.'});
    const name=clean_(b.name,100),role=clean_(b.role,100),org=clean_(b.org,140);if(!name||!role||!org||b.consent!==true)throw Error('Identitas dan persetujuan wajib.');
@@ -87,4 +89,34 @@ function doPost(e){
   throw Error('Aksi tidak valid. Gunakan dashboard KP II; penulisan langsung dinonaktifkan.');
  }catch(err){return out_({ok:false,error:authorized?String(err.message||err):'Akses gagal. Periksa konfigurasi atau coba lagi.'})}
  finally{if(lock&&lock.hasLock())lock.releaseLock()}
+}
+
+// Jalankan sekali dari editor Apps Script setelah mengimpor tab baru dan menutup sesi.
+// Tidak dapat dipanggil lewat Web App. Tidak menghapus tab, peserta, usulan, atau keputusan.
+function migrasiMasterNgawen(){
+ const p=PropertiesService.getScriptProperties(),lock=LockService.getScriptLock();
+ lock.waitLock(30000);
+ try{
+  if(p.getProperty('KP2_OPEN')==='yes')throw Error('Tutup sesi pengisian melalui dashboard host terlebih dahulu.');
+  const ss=SpreadsheetApp.openById(p.getProperty('MASTER_ID')),cfg=CONFIG.ngawen,
+   lama=ss.getSheetByName(cfg.tab),baru=ss.getSheetByName('ITBX WP Ngawen Baru');
+  if(!lama||!baru)throw Error('Pastikan ada tab ITBX WP Ngawen dan ITBX WP Ngawen Baru.');
+  const q=ss.getSheetByName(cfg.queue);
+  if(q&&rows_(q,QHEAD.length).some(r=>r[13]==='applying'))throw Error('Ada usulan berstatus Perlu verifikasi. Selesaikan dahulu sebelum migrasi.');
+  const a=matrix_(lama,{...cfg,zones:NGAWEN_LEGACY_ZONES}),b=matrix_(baru,cfg);
+  if(a.rows.some((r,i)=>r.id!==b.rows[i].id||r.kbli!==b.rows[i].kbli))throw Error('ID atau KBLI tidak cocok. Tidak ada data master yang diganti.');
+  const ix=new Map(a.zones.map((z,i)=>[z,i]));
+  const merged=b.rows.map((r,i)=>b.zones.map((z,j)=>ix.has(z)?a.rows[i].values[ix.get(z)]:r.values[j]));
+  // Semua 24 kolom lama, termasuk hasil persetujuan host, dipertahankan. Hanya dua kolom RTH baru diambil dari Excel.
+  baru.getRange(cfg.start,7,N,cfg.zones.length).setValues(merged);
+  SpreadsheetApp.flush();
+  const check=matrix_(baru,cfg);
+  if(check.rows.some((r,i)=>r.values.some((v,j)=>v!==merged[i][j])))throw Error('Verifikasi nilai hasil salin gagal; master lama tetap aktif.');
+  const archive='Arsip ITBX Ngawen '+Utilities.formatDate(new Date(),ss.getSpreadsheetTimeZone(),'yyyyMMdd_HHmmss');
+  if(ss.getSheetByName(archive))throw Error('Nama arsip sudah ada. Coba lagi.');
+  lama.setName(archive);
+  try{baru.setName(cfg.tab)}catch(err){lama.setName(cfg.tab);throw err}
+  p.setProperty(cfg.version,Utilities.getUuid());SpreadsheetApp.flush();
+  Logger.log('BERHASIL: 1.559 KBLI × 26 subzona. 24 kolom lama dipertahankan. Arsip: '+archive);
+ }finally{lock.releaseLock()}
 }
